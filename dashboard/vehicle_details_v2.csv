@@ -1,0 +1,5 @@
+Vehicle ID,Status,Risk Level
+VN001,Battery Issue Detected,High
+VN668,Engine Performance Normal,Low
+VN999,Brake Pad Wear Detected,Medium
+VN1234,Critical Engine Failure Predicted,High

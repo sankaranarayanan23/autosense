@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Manufacturer Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>🏭 Manufacturer Fault Analytics</h2>
+
+<div class="card">
+  <h3>Most Repaired Components</h3>
+  <table>
+    <tr><th>Component</th><th>Fault Count</th></tr>
+    <tr><td>Battery</td><td>15</td></tr>
+    <tr><td>Engine</td><td>10</td></tr>
+    <tr><td>Coolant</td><td>6</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3>Monthly Report Download</h3>
+  <p>Download compiled RCA/CAPA fault summary for September.</p>
+
+  <button onclick="downloadPDF()">📄 Download PDF Report</button>
+</div>
+<h2>Monthly Fault Analytics</h2>
+<p id="report"></p>
+
+<script>
+fetch("../data/monthly_report.json")
+  .then(res => res.json())
+  .then(rep => {
+    document.getElementById("report").innerHTML =
+      "Month: " + rep.month +
+      "<br>Top Fault: " + rep.top_fault +
+      "<br>Repeat Cases: " + rep.repeat_cases;
+  });
+</script>
+
+
+<a href="index.html" class="logout">Logout</a>
+
+<script>
+function downloadPDF() {
+  alert("Prototype: PDF download will be connected using backend/report generator.");
+}
+</script>
+
+</body>
+</html>

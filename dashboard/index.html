@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AutoSense Portal Login</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111827;
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      margin-top: 80px;
+      width: 400px;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: 40px;
+      margin-bottom: 30px;
+    }
+
+    input, select {
+      width: 90%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 40px;
+      font-size: 18px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .demo {
+      margin-top: 25px;
+      font-size: 14px;
+      color: lightgray;
+      line-height: 1.6;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>AutoSense Portal Login</h1>
+
+    <!-- Role Dropdown -->
+    <select id="role">
+      <option>Vehicle Owner</option>
+      <option>Manufacturer</option>
+      <option>Service Center</option>
+    </select>
+
+    <!-- User ID -->
+    <input type="text" id="userid" placeholder="Enter User ID">
+
+    <!-- Password -->
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <!-- Login Button -->
+    <button onclick="loginUser()">Login</button>
+
+    <!-- Demo Credentials -->
+    <div class="demo">
+      <b>Demo Credentials:</b><br>
+      Vehicle Owner → VN001 / user123<br>
+      Manufacturer → MFG001 / manu123<br>
+      Service Center → SC001 / service123
+    </div>
+
+  </div>
+
+  <!-- Link JS File -->
+  <script src="script.js"></script>
+
+</body>
+</html>

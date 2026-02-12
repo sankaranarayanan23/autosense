@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vehicle Owner Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>👤 Vehicle Owner Dashboard</h2>
+
+<div class="card">
+  <h3>Vehicle Details</h3>
+  <p><b>Vehicle ID:</b> <span id="v-id">Loading...</span></p>
+  <p><b>Status:</b> <span id="v-status">Loading...</span></p>
+  <p><b>Risk Level:</b> <span id="v-risk">Loading...</span></p>
+  <p><small>Last Updated: <span id="v-updated">--</span></small></p>
+</div>
+
+<div class="card">
+  <h3>Upcoming Service Slots</h3>
+  <ul id="slots-list">
+    <li>Loading slots...</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Customer Engagement</h3>
+  <p>📞 Call Sent → <span id="call-status">Waiting...</span></p>
+</div>
+
+<!-- Load Data Scripts -->
+<script src="vehicle_data.js"></script>
+<script src="scheduler_data.js"></script>
+
+<script>
+  // 1. Update Vehicle Status
+  if (window.vehicleStatus) {
+    document.getElementById("v-id").innerText = window.vehicleStatus.id;
+    document.getElementById("v-status").innerText = window.vehicleStatus.status;
+    document.getElementById("v-risk").innerText = window.vehicleStatus.risk;
+    document.getElementById("v-updated").innerText = window.vehicleStatus.lastUpdated;
+
+    if (window.vehicleStatus.risk === "High") {
+      document.getElementById("v-risk").style.color = "red";
+      document.getElementById("v-risk").style.fontWeight = "bold";
+      document.getElementById("call-status").innerText = "Alert Triggered";
+    } else {
+        document.getElementById("v-risk").style.color = "lime";
+        document.getElementById("call-status").innerText = "No Action Needed";
+    }
+  } else {
+      console.log("No vehicle status data found.");
+  }
+
+  // 2. Update Slots
+  if (window.allServiceSlots) {
+      const list = document.getElementById("slots-list");
+      list.innerHTML = "";
+      // Show first 5 slots
+      window.allServiceSlots.slice(0, 5).forEach(slot => {
+          const li = document.createElement("li");
+          li.innerText = `${slot.day} - ${slot.time}`;
+          list.appendChild(li);
+      });
+  } else {
+      console.log("No scheduler data found.");
+  }
+</script>
+
+
+<a href="index.html" class="logout">Logout</a>
+
+</body>
+</html>

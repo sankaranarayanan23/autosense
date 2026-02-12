@@ -1,0 +1,1 @@
+window.feedbackAnalytics = { components: [{ "name": "Battery", "count": 6 }, { "name": "Engine", "count": 4 }, { "name": "Coolant", "count": 2 }] };

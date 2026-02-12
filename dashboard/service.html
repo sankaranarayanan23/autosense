@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Service Center Monitoring</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>🏢 Service Center Monitoring Portal</h2>
+
+<div class="card">
+  <h3>Service Calendar Overview</h3>
+  <p>Booked Slots: 18</p>
+  <p>Free Slots: 45</p>
+</div>
+
+<div class="card">
+  <h3>Active Bookings</h3>
+  <ul>
+    <li>VN001 → Battery Issue → High Risk</li>
+    <li>VN045 → Engine Check → Medium Risk</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Engagement Status</h3>
+  <p>✅ Calls Placed Successfully</p>
+</div>
+<h2>Upcoming Service Slots</h2>
+<ul id="slotList"></ul>
+
+<script>
+fetch("../data/service_slots.json")
+  .then(res => res.json())
+  .then(slots => {
+    let list = document.getElementById("slotList");
+
+    slots.forEach(slot => {
+      let li = document.createElement("li");
+      li.innerText = slot.date + " - " + slot.time;
+      list.appendChild(li);
+    });
+  });
+</script>
+
+<a href="index.html" class="logout">Logout</a>
+
+</body>
+</html>

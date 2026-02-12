@@ -1,0 +1,1 @@
+window.serviceSlots = ["Sunday 09:00", "Sunday 10:00", "Sunday 11:00", "Sunday 12:00", "Sunday 13:00"];
